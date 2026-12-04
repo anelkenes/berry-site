@@ -4,73 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Каталог — Berry</title>
-  <meta name="description" content="Все наборы Berry: Box, сердце, шайба, корзина и допы. Добавьте в заказ одним нажатием.">
+  <meta name="description" content="Каталог Berry: коробки, сердца, шайбы, корзины и допы с ценами.">
+  <meta name="theme-color" content="#FFFBF6">
+  <script>document.documentElement.classList.add("js");</script>
+  
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="logo" href="index.html">Berry<span class="heart">♡</span></a>
-      <nav class="nav" aria-label="Разделы">
-        <a href="index.html">Главная</a>
-        <a href="catalog.html" class="is-current">Каталог</a>
-        <a href="order.html">Заказ</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="about.html">О нас</a>
-      </nav>
-      <a class="btn btn-primary header-cta" href="order.html">Собрать набор <span class="cart-count" data-cart-count hidden></span></a>
+      <a class="wordmark" href="index.html" aria-label="Berry, на главную">Berry</a>
+      <nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="catalog.html" class="is-current" aria-current="page">Каталог</a><a href="order.html">Заказ</a><a href="delivery.html">Доставка</a><a href="about.html">О нас</a></nav>
+      <a class="btn btn-solid btn-sm header-cta" href="order.html"><span>Собрать набор</span><span class="cart-count" data-cart-count hidden></span></a>
     </div>
+    <nav class="nav-mobile" aria-label="Разделы"><a href="index.html">Главная</a><a href="catalog.html" class="is-current" aria-current="page">Каталог</a><a href="order.html">Заказ</a><a href="delivery.html">Доставка</a><a href="about.html">О нас</a></nav>
   </header>
   <main>
     <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Каталог <svg class="heart-doodle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 20.7c-.3-.2-6.6-4.3-8.6-8.8C2.2 8.7 3.9 5.4 7.4 5.4c1.9 0 3.2 1.1 4.6 2.8 1.4-1.7 2.8-2.8 4.7-2.8 3.5 0 5.2 3.3 3.9 6.5-1.9 4.5-8.2 8.6-8.5 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></p>
-        <h1>Все наборы и допы</h1>
-        <svg class="scribble " viewBox="0 0 280 18" fill="none" aria-hidden="true"><path d="M3 11c22 6 38-7 62-6 28 1 40 10 68 8 26-2 40-9 66-7 22 2 48 8 76 3" stroke="#EC4A8C" stroke-width="3.2" stroke-linecap="round"/></svg>
-        <p class="lede">Нажмите розовый плюс на карточке — позиция попадёт в заказ. Потом откройте «Заказ», чтобы проверить сумму.</p>
+      <div class="wrap page-hero-grid">
+        <div class="page-hero-copy">
+          <p class="eyebrow hero-in" style="--i:0">Каталог</p>
+          <h1><span class="line"><span class="hero-line" style="--i:1">Все наборы <em>и допы</em></span></span></h1>
+          <p class="lede hero-in" style="--i:2">Нажмите «+» на карточке, и позиция попадёт в заказ. Сумму и детали проверите на странице «Заказ».</p>
+        </div>
+        <figure class="page-hero-media hero-in" style="--i:2"><div class="ph-img"><img src="img/box-55.webp" alt="Большая коробка клубники в шоколаде" data-parallax="0.05"></div></figure>
       </div>
     </section>
-    <div class="wrap filter-bar">
+    <div class="wrap filter-bar reveal">
       <p class="field-label">Повод</p>
       <div class="chips" data-occ-chips="catalog"></div>
-      <p class="hint">Не уверены в размере? <a href="#size">Сравните с телефоном</a>.</p>
+      <p class="hint">Не уверены в размере? <a class="link-line" href="#size">Сравните с телефоном</a></p>
     </div>
     <div id="catalog-root"></div>
-    <section class="band band-blush" id="size">
+    <section class="section section-blush" id="size">
       <div class="wrap">
-        <p class="pill">Размер <svg class="heart-doodle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 20.7c-.3-.2-6.6-4.3-8.6-8.8C2.2 8.7 3.9 5.4 7.4 5.4c1.9 0 3.2 1.1 4.6 2.8 1.4-1.7 2.8-2.8 4.7-2.8 3.5 0 5.2 3.3 3.9 6.5-1.9 4.5-8.2 8.6-8.5 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></p>
-        <div class="section-head">
-          <h2>Какой набор выбрать</h2>
-          <svg class="scribble " viewBox="0 0 280 18" fill="none" aria-hidden="true"><path d="M3 11c22 6 38-7 62-6 28 1 40 10 68 8 26-2 40-9 66-7 22 2 48 8 76 3" stroke="#EC4A8C" stroke-width="3.2" stroke-linecap="round"/></svg>
-          <p>Поставьте набор рядом с телефоном, чтобы понять, насколько он большой.</p>
-        </div>
-        <div class="compare" data-compare></div>
+        <header class="section-head reveal">
+          <p class="eyebrow">Размер</p>
+          <h2>Какой набор <em>выбрать</em></h2>
+          <p class="section-lede">Поставьте набор рядом с телефоном, чтобы понять, насколько он большой.</p>
+        </header>
+        <div class="compare card-surface reveal" data-compare></div>
       </div>
     </section>
-    <div class="wrap page-cta band">
-      <a class="btn btn-primary" href="order.html">Перейти к заказу <span class="cart-count" data-cart-count hidden></span></a>
+    <div class="wrap page-cta">
+      <a class="btn btn-solid" href="order.html"><span>Перейти к заказу</span><span class="cart-count" data-cart-count hidden></span></a>
     </div>
   </main>
-
   <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-brand">Berry ♡</p>
-      <p>Клубника в шоколаде. Наборы на заказ.</p>
-      <ul class="footer-nav">
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="catalog.html">Каталог</a></li>
-        <li><a href="order.html">Заказ</a></li>
-        <li><a href="delivery.html">Доставка</a></li>
-        <li><a href="about.html">О нас</a></li>
-      </ul>
-      <ul class="footer-contacts">
-        <li>WhatsApp: +7&nbsp;(___)&nbsp;___-__-__</li>
-        <li>Instagram: @berry</li>
-      </ul>
-      <p class="footer-copy">Цены указаны в тенге.</p>
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-lg" href="index.html" aria-label="Berry, на главную">Berry</a>
+        <p>Клубника в шоколаде и наборы на заказ.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Разделы">
+        <a href="catalog.html">Каталог</a><a href="order.html">Заказ</a><a href="delivery.html">Доставка</a><a href="about.html">О нас</a>
+      </nav>
+      <div class="footer-contact">
+        <p class="label">Связаться</p>
+        <a class="link-line" href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <p class="footer-small">Демо-номер. Настоящий контакт появится после запуска.</p>
+      </div>
     </div>
+    <div class="wrap footer-bottom"><p>Цены указаны в тенге.</p><p>Концепт для портфолио студии OY</p></div>
   </footer>
   <script src="js/cart.js"></script>
   <script src="js/extras.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

@@ -4,73 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Доставка и оплата — Berry</title>
-  <meta name="description" content="Условия доставки и оплаты Berry появятся здесь, когда их подтвердят.">
+  <meta name="description" content="Доставка, самовывоз и оплата заказов Berry.">
+  <meta name="theme-color" content="#FFFBF6">
+  <script>document.documentElement.classList.add("js");</script>
+  
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="logo" href="index.html">Berry<span class="heart">♡</span></a>
-      <nav class="nav" aria-label="Разделы">
-        <a href="index.html">Главная</a>
-        <a href="catalog.html">Каталог</a>
-        <a href="order.html">Заказ</a>
-        <a href="delivery.html" class="is-current">Доставка</a>
-        <a href="about.html">О нас</a>
-      </nav>
-      <a class="btn btn-primary header-cta" href="order.html">Собрать набор <span class="cart-count" data-cart-count hidden></span></a>
+      <a class="wordmark" href="index.html" aria-label="Berry, на главную">Berry</a>
+      <nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="order.html">Заказ</a><a href="delivery.html" class="is-current" aria-current="page">Доставка</a><a href="about.html">О нас</a></nav>
+      <a class="btn btn-solid btn-sm header-cta" href="order.html"><span>Собрать набор</span><span class="cart-count" data-cart-count hidden></span></a>
     </div>
+    <nav class="nav-mobile" aria-label="Разделы"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="order.html">Заказ</a><a href="delivery.html" class="is-current" aria-current="page">Доставка</a><a href="about.html">О нас</a></nav>
   </header>
   <main>
     <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Доставка и оплата <svg class="heart-doodle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 20.7c-.3-.2-6.6-4.3-8.6-8.8C2.2 8.7 3.9 5.4 7.4 5.4c1.9 0 3.2 1.1 4.6 2.8 1.4-1.7 2.8-2.8 4.7-2.8 3.5 0 5.2 3.3 3.9 6.5-1.9 4.5-8.2 8.6-8.5 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></p>
-        <h1>Как получить заказ</h1>
-        <svg class="scribble " viewBox="0 0 280 18" fill="none" aria-hidden="true"><path d="M3 11c22 6 38-7 62-6 28 1 40 10 68 8 26-2 40-9 66-7 22 2 48 8 76 3" stroke="#EC4A8C" stroke-width="3.2" stroke-linecap="round"/></svg>
-        <p class="lede">Точные условия появятся на этой странице, когда их подтвердят. Пока здесь только места под текст.</p>
+      <div class="wrap page-hero-grid">
+        <div class="page-hero-copy">
+          <p class="eyebrow hero-in" style="--i:0">Доставка и оплата</p>
+          <h1><span class="line"><span class="hero-line" style="--i:1">Как получить <em>заказ</em></span></span></h1>
+          <p class="lede hero-in" style="--i:2">Все детали — адрес, интервал и способ оплаты — подтверждаем в WhatsApp после оформления заказа.</p>
+        </div>
+        <figure class="page-hero-media hero-in" style="--i:2"><div class="ph-img"><img src="img/basket-s.webp" alt="Корзина с клубникой в шоколаде" data-parallax="0.05"></div></figure>
       </div>
     </section>
-    <section class="band">
-      <div class="wrap prose">
-        <div class="placeholder-box">
-          <span class="placeholder-tag">Место под текст</span>
-          <h3>Доставка</h3>
-          <p>Здесь будут зона доставки, сроки и стоимость — после того, как их согласуют. Сейчас адрес и время подтверждаем в WhatsApp при заказе.</p>
+    <section class="section">
+      <div class="wrap info-grid stagger">
+        <article class="info"><p class="step-no">01</p><h2>Доставка</h2><p>Курьером по городу в выбранный интервал. Стоимость зависит от адреса, её назовём при подтверждении заказа.</p></article>
+        <article class="info"><p class="step-no">02</p><h2>Самовывоз</h2><p>Возможен по договорённости. Адрес и время пришлём в переписке после подтверждения.</p></article>
+        <article class="info"><p class="step-no">03</p><h2>Оплата</h2><p>Способ оплаты и предоплату согласуем в WhatsApp, когда подтвердим состав и время.</p></article>
+        <article class="info"><p class="step-no">04</p><h2>Сроки</h2><p>Лучше оформлять заранее, особенно перед праздниками. Свободные интервалы видно на странице заказа.</p></article>
+      </div>
+    </section>
+    <section class="section section-blush">
+      <div class="wrap faq-wrap">
+        <header class="section-head reveal"><p class="eyebrow">Вопросы</p><h2>Коротко о <em>важном</em></h2></header>
+        <div class="faq reveal">
+          <details><summary>Как хранить клубнику в шоколаде?</summary><p>В прохладном месте или в холодильнике. Достаньте за 20–30 минут до подачи. Лучше съесть в день получения.</p></details>
+          <details><summary>Можно ли выбрать шоколад и посыпку?</summary><p>Да, на странице заказа можно разложить ягоды по шоколаду и посыпке. Пожелания попадут в сообщение.</p></details>
+          <details><summary>Как добавить открытку?</summary><p>Напишите текст на странице заказа. Первая открытка — в подарок, каждая следующая стоит 200 ₸.</p></details>
+          <details><summary>Есть ли аллергены?</summary><p>В составе шоколад, а в допах могут быть орехи, кокос и другие ингредиенты. Если есть аллергия, напишите об этом при заказе.</p></details>
         </div>
-        <div class="placeholder-box">
-          <span class="placeholder-tag">Место под текст</span>
-          <h3>Самовывоз</h3>
-          <p>Если будет точка самовывоза, адрес и часы появятся здесь. Пока этот блок — заготовка.</p>
-        </div>
-        <div class="placeholder-box">
-          <span class="placeholder-tag">Место под текст</span>
-          <h3>Оплата</h3>
-          <p>Способы оплаты уточним в переписке. Готовые варианты (карта, перевод и другие) добавим, когда их подтвердят.</p>
-        </div>
-        <p><a class="btn btn-primary" href="order.html">Собрать набор</a></p>
+        <p class="more reveal"><a class="btn btn-solid" href="order.html"><span>Собрать набор</span></a></p>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-brand">Berry ♡</p>
-      <p>Клубника в шоколаде. Наборы на заказ.</p>
-      <ul class="footer-nav">
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="catalog.html">Каталог</a></li>
-        <li><a href="order.html">Заказ</a></li>
-        <li><a href="delivery.html">Доставка</a></li>
-        <li><a href="about.html">О нас</a></li>
-      </ul>
-      <ul class="footer-contacts">
-        <li>WhatsApp: +7&nbsp;(___)&nbsp;___-__-__</li>
-        <li>Instagram: @berry</li>
-      </ul>
-      <p class="footer-copy">Цены указаны в тенге.</p>
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-lg" href="index.html" aria-label="Berry, на главную">Berry</a>
+        <p>Клубника в шоколаде и наборы на заказ.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Разделы">
+        <a href="catalog.html">Каталог</a><a href="order.html">Заказ</a><a href="delivery.html">Доставка</a><a href="about.html">О нас</a>
+      </nav>
+      <div class="footer-contact">
+        <p class="label">Связаться</p>
+        <a class="link-line" href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <p class="footer-small">Демо-номер. Настоящий контакт появится после запуска.</p>
+      </div>
     </div>
+    <div class="wrap footer-bottom"><p>Цены указаны в тенге.</p><p>Концепт для портфолио студии OY</p></div>
   </footer>
   <script src="js/cart.js"></script>
   <script src="js/extras.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

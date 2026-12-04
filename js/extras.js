@@ -90,7 +90,7 @@
   function initHits() {
     const row = document.querySelector("[data-hits-row]");
     if (row) row.innerHTML = B.ITEMS.filter((i) => i.hit).map((it, i) => B.cardHTML(it, i, true)).join("") +
-      '<a class="more-tile" href="catalog.html"><span>все наборы<br>в каталоге</span><b aria-hidden="true">→</b></a>';
+      '<a class="more-tile" href="catalog.html"><span class="more-kicker">Каталог</span><span class="more-title">Все наборы <em>и допы</em></span><span class="more-arrow" aria-hidden="true">→</span></a>';
   }
 
   /* ---------- flavor builder ---------- */
@@ -288,7 +288,7 @@
       </div>
       <div class="compare-stage" data-cmp-stage>
         <div class="cmp-item cmp-phone">
-          <svg viewBox="0 0 70 150" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="66" height="146" rx="11" fill="#fff" stroke="#3A2418" stroke-width="2.4"/><rect x="26" y="8" width="18" height="4" rx="2" fill="#3A2418" opacity=".85"/><path d="M35 120c-.3-.2-8-5-10.3-10.3-1.6-3.8.5-7.7 4.7-7.7 2.3 0 3.8 1.3 5.5 3.3 1.700-2 3.400-3.300 5.600-3.300 4.200 0 6.300 3.900 4.700 7.700C43 115 35.300 119.800 35 120z" fill="none" stroke="#EC4A8C" stroke-width="2"/></svg>
+          <svg viewBox="0 0 70 150" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="66" height="146" rx="11" fill="#fff" stroke="#2A1B22" stroke-width="2"/><rect x="26" y="8" width="18" height="4" rx="2" fill="#2A1B22" opacity=".8"/><circle cx="35" cy="112" r="3" fill="#D7263D"/></svg>
           <span class="cmp-label">телефон ≈ 15&nbsp;см</span>
         </div>
         <div class="cmp-item cmp-set"><img alt="" data-cmp-img><span class="cmp-label" data-cmp-label></span></div>

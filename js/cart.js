@@ -25,16 +25,16 @@
     { id: "basket-m", group: "Корзина", name: "Корзина M", short: "M", price: 14500, freeFirst: false, img: "img/basket-m.webp" },
     { id: "basket-l", group: "Корзина", name: "Корзина L", short: "L", price: 19000, freeFirst: false, img: "img/basket-l.webp" },
     { id: "kinder",        group: "Допы", name: "Киндер клубника",             short: "Киндер клубника",         price: 900,  freeFirst: false, img: "img/addon-kinder.webp" },
-    { id: "banana",        group: "Допы", name: "Банан в шоколаде",            short: "Банан в шоколаде",        price: 500,  freeFirst: false, img: null },
-    { id: "pomegranate",   group: "Допы", name: "Гранат",                      short: "Гранат",                  price: 750,  freeFirst: false, img: null },
+    { id: "banana",        group: "Допы", name: "Банан в шоколаде",            short: "Банан в шоколаде",        price: 500,  freeFirst: false, img: "img/addon-banana.webp" },
+    { id: "pomegranate",   group: "Допы", name: "Гранат",                      short: "Гранат",                  price: 750,  freeFirst: false, img: "img/addon-pomegranate.webp" },
     { id: "eskimo",        group: "Допы", name: "Эскимо «картошка»",           short: "Эскимо «картошка»",       price: 1000, freeFirst: false, img: "img/addon-eskimo.webp" },
-    { id: "blueberry-100", group: "Допы", name: "Голубика в шоколаде, ~100 г", short: "Голубика, ~100 г",        price: 2500, freeFirst: false, img: null },
-    { id: "blueberry-200", group: "Допы", name: "Голубика в шоколаде, ~200 г", short: "Голубика, ~200 г",        price: 4500, freeFirst: false, img: null },
-    { id: "blueberry-400", group: "Допы", name: "Голубика в шоколаде, ~400 г", short: "Голубика, ~400 г",        price: 8500, freeFirst: false, img: null },
-    { id: "letter",        group: "Допы", name: "Буква из шоколада",           short: "Буква из шоколада",       price: 300,  freeFirst: false, img: null },
-    { id: "inscription",   group: "Допы", name: "Надпись из шоколада",         short: "Надпись из шоколада",     price: 1000, freeFirst: false, img: null },
-    { id: "topper",        group: "Допы", name: "Топпер",                      short: "Топпер",                  price: 1000, freeFirst: false, img: null },
-    { id: "card",          group: "Допы", name: "Открытка",                    short: "Открытка",                price: 200,  freeFirst: true,  img: null }
+    { id: "blueberry-100", group: "Допы", name: "Голубика в шоколаде, ~100 г", short: "Голубика, ~100 г",        price: 2500, freeFirst: false, img: "img/addon-blueberry.webp" },
+    { id: "blueberry-200", group: "Допы", name: "Голубика в шоколаде, ~200 г", short: "Голубика, ~200 г",        price: 4500, freeFirst: false, img: "img/addon-blueberry.webp" },
+    { id: "blueberry-400", group: "Допы", name: "Голубика в шоколаде, ~400 г", short: "Голубика, ~400 г",        price: 8500, freeFirst: false, img: "img/addon-blueberry.webp" },
+    { id: "letter",        group: "Допы", name: "Буква из шоколада",           short: "Буква из шоколада",       price: 300,  freeFirst: false, img: null, tile: "Б" },
+    { id: "inscription",   group: "Допы", name: "Надпись из шоколада",         short: "Надпись из шоколада",     price: 1000, freeFirst: false, img: null, tile: "надпись" },
+    { id: "topper",        group: "Допы", name: "Топпер",                      short: "Топпер",                  price: 1000, freeFirst: false, img: "img/addon-topper.webp" },
+    { id: "card",          group: "Допы", name: "Открытка",                    short: "Открытка",                price: 200,  freeFirst: true,  img: "img/addon-card.webp" }
   ];
 
   const META = {
@@ -166,6 +166,23 @@
     if (selectedId && itemById(selectedId)) sel.value = selectedId;
   }
 
+  const reduceMotion = () => global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tweenTotal(el, to) {
+    const from = Number(el.dataset.value || 0);
+    el.dataset.value = String(to);
+    if (from === to || reduceMotion()) { el.innerHTML = tenge(to); return; }
+    const t0 = performance.now(), dur = 650;
+    const id = (el._tw = (el._tw || 0) + 1);
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    const step = (now) => {
+      if (el._tw !== id) return;
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.innerHTML = tenge(Math.round((from + (to - from) * e) / 10) * 10);
+      if (k < 1) requestAnimationFrame(step); else el.innerHTML = tenge(to);
+    };
+    requestAnimationFrame(step);
+  }
+
   function renderCalculator(root) {
     if (!root) return;
     const t = totals();
@@ -182,7 +199,7 @@
           <button type="button" class="remove" data-remove="${i}" aria-label="Удалить ${l.item.name}">×</button>
         </li>`).join("");
     }
-    if (totalEl) totalEl.innerHTML = tenge(t.total);
+    if (totalEl) tweenTotal(totalEl, t.total);
     if (wa) {
       if (t.lines.length) {
         wa.href = waHref(t);
@@ -225,20 +242,27 @@
     renderCalculator(root);
   }
 
-  const BLOBS = ["blob-pink", "blob-peach", "blob-lavender", "blob-mint"];
-  const HEART = '<svg class="ph-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 20.7c-.3-.2-6.6-4.3-8.6-8.8C2.2 8.7 3.9 5.4 7.4 5.4c1.9 0 3.2 1.1 4.6 2.8 1.4-1.7 2.8-2.8 4.7-2.8 3.5 0 5.2 3.3 3.9 6.5-1.9 4.5-8.2 8.6-8.5 8.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const HEART = "";
+
+  function visualHTML(item) {
+    if (item.img) return `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async">`;
+    const word = item.tile && item.tile.length > 2;
+    return `<div class="type-tile${word ? " is-word" : ""}" aria-hidden="true"><span>${item.tile || item.name.charAt(0)}</span></div>`;
+  }
 
   function cardHTML(item, i, ctx) {
+    const price = item.freeFirst ? `<span class="price-note">первая в подарок, далее</span> ${tenge(item.price)}` : tenge(item.price);
     return `
       <article class="product-card">
         <div class="card-visual">
-          <div class="pastel ${BLOBS[i % BLOBS.length]}" aria-hidden="true"></div>
-          ${item.img ? `<img src="${item.img}" alt="">` : HEART}
-          ${item.hit ? '<span class="hit-tag">чаще всего заказывают</span>' : ""}
-          <button type="button" class="plus" data-add="${item.id}" aria-label="Добавить ${item.name}">+</button>
+          ${visualHTML(item)}
+          ${item.hit ? '<span class="hit-tag">Хит</span>' : ""}
+          <button type="button" class="plus" data-add="${item.id}" aria-label="Добавить ${item.name}"><span aria-hidden="true">+</span></button>
         </div>
-        <h3>${ctx ? item.name : item.short}</h3>
-        <p class="price">${item.freeFirst ? "первая в подарок, далее " + tenge(item.price) : tenge(item.price)}</p>
+        <div class="card-meta">
+          <h3>${ctx ? item.name : item.short}</h3>
+          <p class="price">${price}</p>
+        </div>
       </article>`;
   }
 
@@ -256,9 +280,9 @@
     });
     const slugs = { "Box": "box", "Сердце": "heart", "Шайба": "shaiba", "Корзина": "basket", "Допы": "addons" };
     root.innerHTML = groups.map((g) => `
-      <section class="catalog-group" id="${slugs[g.label] || g.label}">
+      <section class="catalog-group section-tight" id="${slugs[g.label] || g.label}">
         <div class="wrap">
-          <p class="pill">${g.label}</p>
+          <header class="group-head"><h2>${g.label}</h2><span class="group-count">${g.items.length}</span></header>
           <div class="product-grid">${g.items.map(cardHTML).join("")}</div>
         </div>
       </section>
@@ -271,9 +295,8 @@
       if (!btn) return;
       add(btn.dataset.add, 1);
       btn.classList.add("is-added");
-      const prev = btn.textContent;
-      btn.textContent = "✓";
-      setTimeout(() => { btn.textContent = prev; btn.classList.remove("is-added"); }, 900);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.classList.remove("is-added"); }, 1100);
     });
   }
 
